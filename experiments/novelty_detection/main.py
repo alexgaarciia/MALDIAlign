@@ -53,10 +53,11 @@ EXPERIMENT_DIR = Path("/export/usuarios01/agnavarr/MALDIAlign/experiments/result
 MODEL_PATH  = EXPERIMENT_DIR / "model.pth"
 SPLITS_PATH = EXPERIMENT_DIR / "data_splits.pkl"
 
-SWEEP_PERCENTILES = [0.01, 0.05, 0.1, 0.5]   # percent scale, of the source-train log-likelihood
+# SWEEP_PERCENTILES = [0.01, 0.05, 0.1, 0.5]   # percent scale, of the source-train log-likelihood
+SWEEP_PERCENTILES = [0.01, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 15, 20, 25, 30, 40, 50]
 
 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-OUTPUT_DIR = Path("/export/usuarios01/agnavarr/MALDIAlign/experiments/novelty_detection/combined") / timestamp
+OUTPUT_DIR = Path("/export/usuarios01/agnavarr/MALDIAlign/experiments/novelty_detection/results") / timestamp
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
