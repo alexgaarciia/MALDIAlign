@@ -114,8 +114,7 @@ def main():
     
     # Build model
     print("\n===== Instantiating model =====")
-    model = build_model(cfg, data["input_dim"], antibiotic_names=antibiotics_list,
-                        num_domains=data.get("num_domains"))
+    model = build_model(cfg, data["input_dim"], antibiotic_names=antibiotics_list, num_domains=data.get("num_domains"))
 
     # Train
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
