@@ -166,19 +166,20 @@ class BernoulliDecoder(nn.Module):
         p(x | z) = Bernoulli(θ(z))
     """
 
-    def __init__(self, latent_dim: int, output_dim: int, num_domains: int = 1):
+    def __init__(self, latent_dim: int, output_dim: int, num_domains: int = 1, hidden_dims: tuple[int, int, int] = (512, 1024, 2048)):
         super().__init__()
         self.num_domains = num_domains
+        h1, h2, h3 = hidden_dims
 
         self.net = nn.ModuleList([
             nn.Sequential(
-                nn.Linear(latent_dim, 512),
+                nn.Linear(latent_dim, h1),
                 nn.ReLU(),
-                nn.Linear(512, 1024),
+                nn.Linear(h1, h2),
                 nn.ReLU(),
-                nn.Linear(1024, 2048),
+                nn.Linear(h2, h3),
                 nn.ReLU(),
-                nn.Linear(2048, output_dim),
+                nn.Linear(h3, output_dim),
                 nn.Sigmoid()
             )
             for _ in range(num_domains)

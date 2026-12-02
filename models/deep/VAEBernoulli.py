@@ -12,7 +12,7 @@ class VAE_Bernoulli(nn.Module):
     optionally conditioned on a domain identifier.
     """
 
-    def __init__(self, input_dim, latent_dim, num_domains=1, use_species_prior=False, n_species=None, use_species_head=False, lambda_cls=1.0):
+    def __init__(self, input_dim, latent_dim, num_domains=1, use_species_prior=False, n_species=None, use_species_head=False, lambda_cls=1.0, decoder_hidden_dims=(512, 1024, 2048)):
         """
         Parameters
         ----------
@@ -28,7 +28,7 @@ class VAE_Bernoulli(nn.Module):
         self.use_species_head = use_species_head 
         self.lambda_cls = lambda_cls
         self.encoder = Encoder(input_dim, latent_dim)
-        self.decoder = BernoulliDecoder(latent_dim, input_dim, num_domains=num_domains)
+        self.decoder = BernoulliDecoder(latent_dim, input_dim, num_domains=num_domains, hidden_dims=decoder_hidden_dims)
 
         if use_species_prior:
             assert n_species is not None, "n_species must be provided when use_species_prior=True"
@@ -101,8 +101,8 @@ class VAE_Bernoulli(nn.Module):
         return loss, (-RE).mean(), KL.mean()
 
 class VAE_Bernoulli_Extended(VAE_Bernoulli):
-    def __init__(self, input_dim, latent_dim, num_domains=1, use_species_prior=False, n_species=None, use_species_head=False, lambda_cls=1.0, lr=1e-3, epochs=100, patience=10, annealing_epochs=50):
-        super().__init__(input_dim, latent_dim, num_domains=num_domains, use_species_prior=use_species_prior, n_species=n_species, use_species_head=use_species_head, lambda_cls=lambda_cls)
+    def __init__(self, input_dim, latent_dim, num_domains=1, use_species_prior=False, n_species=None, use_species_head=False, lambda_cls=1.0, decoder_hidden_dims=(512, 1024, 2048), lr=1e-3, epochs=100, patience=10, annealing_epochs=50):
+        super().__init__(input_dim, latent_dim, num_domains=num_domains, use_species_prior=use_species_prior, n_species=n_species, use_species_head=use_species_head, lambda_cls=lambda_cls, decoder_hidden_dims=decoder_hidden_dims)
         self.lr = lr
         self.epochs = epochs
         self.annealing_epochs = annealing_epochs

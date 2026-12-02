@@ -50,6 +50,7 @@ def build_model(cfg: dict, input_dim: int, antibiotic_names=None, num_domains=No
             n_species=model_cfg.get("n_species", None),
             use_species_head=model_cfg.get("use_species_head", False),
             lambda_cls=float(model_cfg.get("lambda_cls", 1.0)),
+            decoder_hidden_dims=tuple(model_cfg.get("decoder_hidden_dims", (512, 1024, 2048))),
             epochs=training_cfg["epochs"],
             annealing_epochs=training_cfg["annealing_epochs"],
             patience=training_cfg["patience"])
